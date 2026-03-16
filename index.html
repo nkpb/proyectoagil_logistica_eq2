@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto - Logística Sostenible</title>
+  <style>
+    :root{
+      --bg:#eef3f8;
+      --navy:#0b1f3a;
+      --navy-2:#12325d;
+      --teal:#1f9d8b;
+      --teal-soft:#e8f7f4;
+      --green:#0e9f6e;
+      --green-soft:#e8fbf3;
+      --line:#d7e0ea;
+      --text:#0f172a;
+      --muted:#526377;
+      --card:#ffffff;
+      --shadow:0 10px 28px rgba(11,31,58,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, #f7fbff 0%, #eef3f8 45%, #e8eef5 100%);
+      color:var(--text);
+    }
+    .topbar{
+      background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color:#fff;
+      padding:22px 0;
+      box-shadow:0 8px 24px rgba(11,31,58,.18);
+    }
+    .topbar .wrap{
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .brand h1{
+      margin:0;
+      font-size:30px;
+      letter-spacing:.2px;
+      font-weight:800;
+    }
+    .brand p{
+      margin:6px 0 0;
+      color:rgba(255,255,255,.84);
+      font-size:14px;
+    }
+    .top-kpis{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .top-pill{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      backdrop-filter: blur(8px);
+    }
+    .container{
+      max-width:1280px;
+      margin:22px auto 36px;
+      padding:0 28px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .section-title{
+      margin:0 0 8px;
+      font-size:24px;
+      font-weight:800;
+      color:var(--navy);
+    }
+    .sub{
+      color:var(--muted);
+      line-height:1.5;
+      font-size:14px;
+      margin:0;
+    }
+    .progress-wrap{
+      margin-top:18px;
+    }
+    .progress-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:10px;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .progress-head strong{
+      color:var(--navy);
+      font-size:14px;
+    }
+    .progress{
+      width:100%;
+      height:12px;
+      background:#e3eaf2;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .progress > div{
+      height:100%;
+      background:linear-gradient(90deg, var(--navy) 0%, var(--teal) 100%);
+      width:16%;
+      transition:width .25s ease;
+      border-radius:999px;
+    }
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .step{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px;
+      background:#fff;
+      min-height:84px;
+      font-size:12px;
+      color:var(--muted);
+      transition:.2s ease;
+    }
+    .step strong{
+      display:block;
+      color:var(--navy);
+      margin-bottom:6px;
+      font-size:12px;
+    }
+    .step.active{
+      background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 10px 18px rgba(11,31,58,.18);
+    }
+    .step.active strong,
+    .step.done strong{
+      color:inherit;
+    }
+    .step.done{
+      background:var(--teal-soft);
+      color:#0f766e;
+      border-color:#bce8de;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px;
+      background:linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+    }
+    .stat small{
+      display:block;
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:8px;
+      font-weight:600;
+    }
+    .stat .value{
+      font-size:30px;
+      font-weight:800;
+      color:var(--navy);
+    }
+    .main{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:18px;
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:12px;
+    }
+    .field{
+      margin-bottom:14px;
+    }
+    label{
+      display:block;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:7px;
+      color:var(--navy);
+    }
+    input, select, button{
+      width:100%;
+      font-size:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      padding:12px 14px;
+      outline:none;
+      font-family:inherit;
+    }
+    input, select{
+      background:#fff;
+      color:var(--text);
+    }
+    input:focus, select:focus{
+      border-color:#7ba6d9;
+      box-shadow:0 0 0 4px rgba(66,133,244,.1);
+    }
+    button{
+      cursor:pointer;
+      font-weight:700;
+      background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color:#fff;
+      border-color:transparent;
+      transition:.2s ease;
+    }
+    button:hover{transform:translateY(-1px)}
+    button.secondary{
+      background:#fff;
+      color:var(--navy);
+      border-color:var(--line);
+    }
+    button.outline{
+      background:#f8fbff;
+      color:var(--navy);
+      border-color:var(--line);
+    }
+    button:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      transform:none;
+    }
+    .panel{
+      border-radius:20px;
+      background:#f7fbff;
+      border:1px solid var(--line);
+      padding:16px;
+    }
+    .panel.white{
+      background:#fff;
+    }
+    .panel.ok{
+      background:var(--green-soft);
+      border-color:#bdeed8;
+      color:#0f766e;
+    }
+    .muted{color:var(--muted)}
+    .big-number{
+      font-size:36px;
+      font-weight:800;
+      color:var(--navy);
+      margin-top:10px;
+    }
+    .kpi{
+      border-radius:20px;
+      background:#fff;
+      border:1px solid var(--line);
+      padding:16px;
+      box-shadow:0 4px 12px rgba(11,31,58,.04);
+    }
+    .kpi small{
+      display:block;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .kpi .big{
+      font-size:30px;
+      font-weight:800;
+      margin-top:8px;
+      color:var(--navy);
+    }
+    .success-banner{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid #bdeed8;
+      background:var(--green-soft);
+      color:#0f766e;
+      padding:14px 16px;
+      border-radius:18px;
+      font-weight:700;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:var(--green);
+      display:inline-block;
+    }
+    .action-row{
+      display:flex;
+      gap:12px;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:18px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+      flex-wrap:wrap;
+    }
+    .action-row .left, .action-row .right{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      background:#fff;
+      font-size:14px;
+    }
+    th, td{
+      padding:12px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+    }
+    th{
+      background:#f5f8fc;
+      color:var(--navy);
+      font-size:13px;
+    }
+    tr:last-child td{border-bottom:none}
+    .summary ul{
+      margin:12px 0 0 18px;
+      padding:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .mini-tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#f2f7fd;
+      color:var(--navy);
+      border:1px solid var(--line);
+      font-size:12px;
+      font-weight:700;
+    }
+    .hidden{display:none}
+    @media (max-width: 1024px){
+      .hero, .main{grid-template-columns:1fr}
+      .steps{grid-template-columns: repeat(2, 1fr);}
+      .grid2, .grid3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <h1>Proyecto: Logística Sostenible</h1>
+        <p>Panel ejecutivo de simulación del sistema y resultados operativos.</p>
+      </div>
+      <div class="top-kpis">
+        <span class="top-pill">Scrum + Kanban + Lean + XP</span>
+        <span class="top-pill">Metodologías Ágiles e Innovación</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <div class="card">
+        <h2 class="section-title">Recorrido del sistema</h2>
+        <p class="sub">
+          La simulación recorre el flujo principal del producto, desde el acceso al sistema
+          hasta la visualización de indicadores logísticos y ambientales.
+        </p>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <strong>Avance del proyecto</strong>
+            <span class="mini-tag" id="stepLabel">Paso 1 de 6</span>
+          </div>
+          <div class="progress"><div id="progressBar"></div></div>
+        </div>
+
+        <div class="steps" id="steps"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Indicadores ejecutivos</h2>
+        <div class="stats">
+          <div class="stat">
+            <small>Embarques registrados</small>
+            <div class="value" id="statEmbarques">0</div>
+          </div>
+          <div class="stat">
+            <small>Kilómetros acumulados</small>
+            <div class="value" id="statKm">0</div>
+          </div>
+          <div class="stat">
+            <small>Emisiones estimadas</small>
+            <div class="value" id="statCo2">0</div>
+          </div>
+          <div class="stat">
+            <small>Ocupación promedio</small>
+            <div class="value" id="statOcc">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="card">
+        <h2 class="section-title">Simulación del flujo operativo</h2>
+
+        <section id="step0">
+          <div class="panel">
+            <h3>1. Usuario accede al sistema</h3>
+            <p class="sub">
+              Inicio de la operación digital para captura, medición y visualización de datos logísticos.
+            </p>
+            <div style="margin-top:16px; max-width:240px;">
+              <button id="startBtn">Iniciar</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="step1" class="hidden">
+          <div class="grid2">
+            <div class="panel">
+              <h3>2. Selecciona transportista</h3>
+              <div class="field" style="margin-top:14px;">
+                <label for="transportistaSelect">Transportista disponible</label>
+                <select id="transportistaSelect"></select>
+              </div>
+              <div id="transportistaInfo" class="panel white"></div>
+            </div>
+
+            <div class="panel white">
+              <h3>Registro de nuevo transportista</h3>
+              <div class="field"><label>Nombre</label><input id="newNombre" /></div>
+              <div class="field"><label>Vehículo</label><input id="newVehiculo" /></div>
+              <div class="field"><label>Capacidad (kg)</label><input id="newCapacidad" type="number" /></div>
+              <div class="grid2">
+                <div class="field"><label>Combustible</label><input id="newCombustible" value="Diésel" /></div>
+                <div class="field"><label>Factor de emisión</label><input id="newFactor" type="number" step="0.01" value="0.18" /></div>
+              </div>
+              <button class="secondary" id="addTransportistaBtn">Registrar transportista</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="step2" class="hidden">
+          <div class="panel white">
+            <h3>3. Captura datos del embarque</h3>
+            <div class="grid2" style="margin-top:12px;">
+              <div class="field"><label>Origen</label><input id="origen" value="Monterrey" /></div>
+              <div class="field"><label>Destino</label><input id="destino" value="Querétaro" /></div>
+              <div class="field"><label>Fecha</label><input id="fecha" type="date" value="2026-03-10" /></div>
+              <div class="field"><label>Carga (kg)</label><input id="carga" type="number" value="1200" /></div>
+              <div class="field"><label>Cumplimiento OTIF (%)</label><input id="otif" type="number" value="98" /></div>
+              <div class="panel">
+                <strong>Transportista seleccionado</strong>
+                <div id="selectedSummary" style="margin-top:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="step3" class="hidden">
+          <div class="grid2">
+            <div class="panel">
+              <h3>4. Se calcula o captura la distancia</h3>
+              <p class="sub">Estimación simple basada en el origen y destino capturados.</p>
+              <div class="big-number" id="calcDistance">0 km</div>
+            </div>
+            <div class="panel white">
+              <div class="field">
+                <label>Modo de distancia</label>
+                <select id="distanceMode">
+                  <option value="calculada">Usar distancia calculada</option>
+                  <option value="manual">Captura manual</option>
+                </select>
+              </div>
+              <div class="field hidden" id="manualDistanceWrap">
+                <label>Distancia manual (km)</label>
+                <input id="manualDistance" type="number" />
+              </div>
+              <div class="panel ok">
+                Distancia final usada por el sistema:
+                <strong id="finalDistance">0 km</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="step4" class="hidden">
+          <div class="panel white">
+            <h3>5. El sistema calcula emisiones estimadas</h3>
+            <div class="grid3" style="margin-top:12px;">
+              <div class="kpi"><small>Distancia</small><div class="big" id="kpiDistance">0 km</div></div>
+              <div class="kpi"><small>Factor de emisión</small><div class="big" id="kpiFactor">0</div></div>
+              <div class="kpi" style="background:var(--green-soft);"><small>CO₂e estimado</small><div class="big" id="kpiCo2">0 kg</div></div>
+            </div>
+            <div class="panel" style="margin-top:12px;">
+              Fórmula simplificada de demo: <strong>distancia × factor de emisión × ajuste por carga</strong>.
+            </div>
+            <div style="margin-top:16px; max-width:260px;">
+              <button id="saveBtn">Guardar y enviar al tablero</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="step5" class="hidden">
+          <div class="success-banner">
+            <span class="dot"></span>
+            <span>6. Los resultados se muestran en el tablero de indicadores</span>
+          </div>
+          <div class="grid2" style="margin-top:14px;">
+            <div class="kpi"><small>Embarques</small><div class="big" id="boardEmb">0</div></div>
+            <div class="kpi"><small>Kilómetros recorridos</small><div class="big" id="boardKm">0</div></div>
+            <div class="kpi"><small>CO₂e estimado</small><div class="big" id="boardCo2">0</div></div>
+            <div class="kpi"><small>Ocupación promedio</small><div class="big" id="boardOcc">0%</div></div>
+          </div>
+
+          <div style="margin-top:16px; overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transportista</th>
+                  <th>Ruta</th>
+                  <th>Distancia</th>
+                  <th>CO₂e</th>
+                  <th>Ocupación</th>
+                  <th>OTIF</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="action-row">
+          <div class="left">
+            <button class="outline" id="prevBtn">Anterior</button>
+            <button class="secondary" id="resetBtn">Reiniciar</button>
+          </div>
+          <div class="muted">Paso actual: <strong id="stepCount">1</strong> de 6</div>
+          <div class="right">
+            <button id="nextBtn">Siguiente</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="section-title">Resumen del sistema</h2>
+          <p class="sub">Capacidades principales del producto final.</p>
+          <div class="summary">
+            <ul>
+              <li>Registro estandarizado de embarques</li>
+              <li>Catálogo de transportistas y vehículos</li>
+              <li>Cálculo o captura manual de distancia</li>
+              <li>Estimación de emisiones por embarque</li>
+              <li>Visualización de indicadores para toma de decisiones</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+<script>
+  const steps = [
+    "Acceso al sistema",
+    "Selecciona o registra transportista",
+    "Captura datos del embarque",
+    "Calcula o captura distancia",
+    "Calcula emisiones",
+    "Tablero de indicadores"
+  ];
+
+  const transportistas = [
+    { id:"tr-1", nombre:"Transporte Verde Norte", vehiculo:"Camión ligero", capacidad:3500, combustible:"Diésel", factorEmision:0.18 },
+    { id:"tr-2", nombre:"Eco Logistics MX", vehiculo:"Van", capacidad:1800, combustible:"Gasolina", factorEmision:0.12 },
+    { id:"tr-3", nombre:"Ruta Sustentable Express", vehiculo:"Camión mediano", capacidad:6000, combustible:"Diésel", factorEmision:0.24 }
+  ];
+
+  let currentStep = 0;
+  let selectedTransportistaId = "tr-1";
+  let embarques = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  function fmt(n, digits=0){
+    return Number(n || 0).toLocaleString("es-MX", {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+
+  function kmBetween(origin, destination){
+    const o = (origin || "").trim().toLowerCase();
+    const d = (destination || "").trim().toLowerCase();
+
+    const rutasConocidas = {
+      "monterrey|querétaro": 750,
+      "querétaro|monterrey": 750
+    };
+
+    const key = `${o}|${d}`;
+    if (rutasConocidas[key] !== undefined) return rutasConocidas[key];
+
+    const seed = (`${origin}-${destination}`).trim().length || 1;
+    return Math.max(12, Math.round(seed * 7.4));
+  }
+
+  function selectedTransportista(){
+    return transportistas.find(t => t.id === selectedTransportistaId) || transportistas[0];
+  }
+
+  function cargaKg(){
+    return Number($("carga").value || 0);
+  }
+
+  function finalDistance(){
+    const mode = $("distanceMode").value;
+    return mode === "manual" ? Number($("manualDistance").value || 0) : kmBetween($("origen").value, $("destino").value);
+  }
+
+  function ocupacionActual(){
+    const cap = Number(selectedTransportista().capacidad || 1);
+    return Math.min(100, (cargaKg() / cap) * 100);
+  }
+
+  function emisionesActuales(){
+    const factor = Number(selectedTransportista().factorEmision || 0);
+    const cargaFactor = 1 + Math.min(cargaKg() / 10000, 0.5);
+    return finalDistance() * factor * cargaFactor;
+  }
+
+  function renderSteps(){
+    const wrap = $("steps");
+    wrap.innerHTML = "";
+    steps.forEach((step, i) => {
+      const div = document.createElement("div");
+      div.className = "step" + (i === currentStep ? " active" : i < currentStep ? " done" : "");
+      div.innerHTML = `<strong>Paso ${i+1}</strong>${step}`;
+      wrap.appendChild(div);
+    });
+    $("progressBar").style.width = (((currentStep + 1) / steps.length) * 100) + "%";
+    $("stepCount").textContent = currentStep + 1;
+    $("stepLabel").textContent = `Paso ${currentStep + 1} de ${steps.length}`;
+  }
+
+  function renderSections(){
+    for(let i=0;i<6;i++){
+      $("step"+i).classList.toggle("hidden", i !== currentStep);
+    }
+    $("prevBtn").disabled = currentStep === 0;
+
+    const nextBtn = $("nextBtn");
+    if (currentStep === 0 || currentStep === 4 || currentStep === 5) {
+      nextBtn.style.visibility = "hidden";
+      nextBtn.disabled = true;
+    } else {
+      nextBtn.style.visibility = "visible";
+      nextBtn.disabled = false;
+    }
+  }
+
+  function renderTransportistas(){
+    const select = $("transportistaSelect");
+    select.innerHTML = "";
+    transportistas.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = `${t.nombre} · ${t.vehiculo}`;
+      select.appendChild(opt);
+    });
+    select.value = selectedTransportistaId;
+    renderTransportistaInfo();
+  }
+
+  function renderTransportistaInfo(){
+    const t = selectedTransportista();
+    $("transportistaInfo").innerHTML = `
+      <div><strong>Vehículo:</strong> ${t.vehiculo}</div>
+      <div style="margin-top:6px;"><strong>Capacidad:</strong> ${fmt(t.capacidad)} kg</div>
+      <div style="margin-top:6px;"><strong>Combustible:</strong> ${t.combustible}</div>
+      <div style="margin-top:6px;"><strong>Factor de emisión:</strong> ${t.factorEmision} kg CO₂e/km</div>
+    `;
+    $("selectedSummary").innerHTML = `
+      <div>${t.nombre}</div>
+      <div style="margin-top:6px;">${t.vehiculo} · Capacidad ${fmt(t.capacidad)} kg</div>
+    `;
+  }
+
+  function renderDistance(){
+    const calc = kmBetween($("origen").value, $("destino").value);
+    $("calcDistance").textContent = fmt(calc) + " km";
+    $("manualDistanceWrap").classList.toggle("hidden", $("distanceMode").value !== "manual");
+    $("finalDistance").textContent = fmt(finalDistance()) + " km";
+  }
+
+  function renderEmisiones(){
+    $("kpiDistance").textContent = fmt(finalDistance()) + " km";
+    $("kpiFactor").textContent = selectedTransportista().factorEmision;
+    $("kpiCo2").textContent = fmt(emisionesActuales(), 2) + " kg";
+  }
+
+  function renderStats(){
+    const totalKm = embarques.reduce((a,b)=>a+b.distanceKm,0);
+    const totalCo2 = embarques.reduce((a,b)=>a+b.emisionesKgCO2e,0);
+    const occ = embarques.length ? embarques.reduce((a,b)=>a+b.ocupacion,0)/embarques.length : ocupacionActual();
+
+    $("statEmbarques").textContent = embarques.length;
+    $("statKm").textContent = fmt(totalKm);
+    $("statCo2").textContent = fmt(totalCo2, 2);
+    $("statOcc").textContent = fmt(occ, 1) + "%";
+
+    $("boardEmb").textContent = embarques.length;
+    $("boardKm").textContent = fmt(totalKm);
+    $("boardCo2").textContent = fmt(totalCo2, 2) + " kg";
+    $("boardOcc").textContent = fmt(occ, 1) + "%";
+
+    $("tableBody").innerHTML = embarques.map(item => `
+      <tr>
+        <td>${item.transportista}</td>
+        <td>${item.origen} → ${item.destino}</td>
+        <td>${fmt(item.distanceKm)} km</td>
+        <td>${fmt(item.emisionesKgCO2e, 2)} kg</td>
+        <td>${fmt(item.ocupacion, 1)}%</td>
+        <td>${fmt(item.cumplimiento)}%</td>
+      </tr>
+    `).join("") || `<tr><td colspan="6" class="muted">Aún no hay embarques registrados.</td></tr>`;
+  }
+
+  function syncAll(){
+    renderSteps();
+    renderSections();
+    renderTransportistaInfo();
+    renderDistance();
+    renderEmisiones();
+    renderStats();
+  }
+
+  $("startBtn").addEventListener("click", () => {
+    currentStep = 1;
+    syncAll();
+  });
+
+  $("transportistaSelect").addEventListener("change", (e) => {
+    selectedTransportistaId = e.target.value;
+    syncAll();
+  });
+
+  $("addTransportistaBtn").addEventListener("click", () => {
+    const nombre = $("newNombre").value.trim();
+    const vehiculo = $("newVehiculo").value.trim();
+    const capacidad = Number($("newCapacidad").value || 0);
+    const combustible = $("newCombustible").value.trim() || "Diésel";
+    const factorEmision = Number($("newFactor").value || 0.18);
+    if(!nombre || !vehiculo || !capacidad) return;
+
+    const item = {
+      id: "tr-" + Date.now(),
+      nombre, vehiculo, capacidad, combustible, factorEmision
+    };
+    transportistas.push(item);
+    selectedTransportistaId = item.id;
+    $("newNombre").value = "";
+    $("newVehiculo").value = "";
+    $("newCapacidad").value = "";
+    $("newCombustible").value = "Diésel";
+    $("newFactor").value = "0.18";
+    renderTransportistas();
+    syncAll();
+  });
+
+  ["origen","destino","fecha","carga","otif","manualDistance"].forEach(id => {
+    $(id).addEventListener("input", syncAll);
+  });
+
+  $("distanceMode").addEventListener("change", syncAll);
+
+  $("saveBtn").addEventListener("click", () => {
+    const dist = finalDistance();
+    if(!dist || dist <= 0) return;
+
+    embarques.unshift({
+      transportista: selectedTransportista().nombre,
+      origen: $("origen").value,
+      destino: $("destino").value,
+      distanceKm: dist,
+      emisionesKgCO2e: emisionesActuales(),
+      ocupacion: ocupacionActual(),
+      cumplimiento: Number($("otif").value || 0)
+    });
+    currentStep = 5;
+    syncAll();
+  });
+
+  $("prevBtn").addEventListener("click", () => {
+    currentStep = Math.max(0, currentStep - 1);
+    syncAll();
+  });
+
+  $("nextBtn").addEventListener("click", () => {
+    currentStep = Math.min(5, currentStep + 1);
+    syncAll();
+  });
+
+  $("resetBtn").addEventListener("click", () => {
+    currentStep = 0;
+    selectedTransportistaId = "tr-1";
+    $("origen").value = "Monterrey";
+    $("destino").value = "Querétaro";
+    $("fecha").value = "2026-03-10";
+    $("carga").value = "1200";
+    $("otif").value = "98";
+    $("distanceMode").value = "calculada";
+    $("manualDistance").value = "";
+    embarques = [];
+    renderTransportistas();
+    syncAll();
+  });
+
+  renderTransportistas();
+  syncAll();
+</script>
+</body>
+</html>
